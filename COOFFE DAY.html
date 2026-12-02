@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed);
+            color: #fff;
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 420px;
+            background: green;
+            border: 1px solid green;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px 22px;
+            text-align: center;
+        }
+
+        .small-label {
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+
+        #timeDisplay {
+            font-size: clamp(2.5rem, 80vw, 4rem);
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        #dateDisplay {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #dbeafe;
+        }
+
+        .button-area {
+            margin-top: 240Spx;
+        }
+
+        button {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: black;
+            border:solid;
+            border-radius: 11140px;
+            padding: 14px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 22px;
+            min-height: 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #fef3c7;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="small-label">current time</div>
+        <h1 id="timeDisplay">00:00:00</h1>
+        <div id="dateDisplay">Loading date...</div>
+
+        <div class="button-area">
+            <button id="checkTimeBtn" type="button">Check Hour</button>
+        </div>
+
+        <div id="result">The time is hidden until you check it.</div>
+    </div>
+
+    <script>
+        const timeDisplay = document.getElementById('timeDisplay');
+        const dateDisplay = document.getElementById('dateDisplay');
+        const checkTimeBtn = document.getElementById('checkTimeBtn');
+        const result = document.getElementById('result');
+
+        let hideTimer;
+       
+        function updateclock () {
+            const now = new Date();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const formattedHour = hour % 12 || 12;
+            const formattedMinute = String(minute).padStart(2, '0');
+            const formattedSecond = String(second).padStart(2, '0');
+
+            timeDisplay.textContent = `${formattedHour}:${formattedMinute}:${formattedSecond} ${ampm}`;
+            dateDisplay.textContent = now.toDateString();
+        }
+
+        function showTime() {
+            const now = new Date();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const formattedHour = hour % 12 || 12;
+            const formattedMinute = String(minute).padStart(2, '0');
+            const formattedSecond = String(second).padStart(2, '0');
+
+            result.textContent = `The correct time is ${formattedHour}:${formattedMinute}:${formattedSecond} ${ampm}.`;
+            result.style.display = 'block';
+
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+                result.style.display = 'none';
+            }, 30000);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        checkTimeBtn.addEventListener('click', showTime);
+    </script>
+</body>
+</html>

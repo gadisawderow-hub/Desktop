@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)file:///C:/Users/SBS/Desktop/well.html#contact -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gadisa Daro | Personal Website</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-soft: #eaf1ff;
+      --panel: rgba(255, 255, 255, 0.8);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #7c3aed;
+      --card-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    body.dark-mode {
+      --bg: #020817;
+      --bg-soft: #0f172a;
+      --panel: rgba(15, 23, 42, 0.8);
+      --text: #e2e8f0;
+      --muted: #cbd5e1;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --accent: #a78bfa;
+      --card-shadow: 0 22px 45px rgba(2, 8, 23, 0.38);
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-soft), var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #dbeafe;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(219, 234, 254, 0.85));
+      padding: 90px 0 70px;
+      overflow: hidden;
+    }
+
+    body.dark-mode .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 500px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 25px;
+      max-width: 620px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-card {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 5rem;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+      position: relative;
+      animation: floating 5s ease-in-out infinite;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -13px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 99, 235, 0.25);
+      animation: pulse 3s infinite;
+    }
+
+    .quick-stats {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .about-grid,
+    .skills-grid,
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .about-box,
+    .skill-card,
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-box:hover,
+    .skill-card:hover,
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px rgba(37, 99, 235, 0.12);
+    }
+
+    .skill-card p,
+    .project-card p,
+    .about-box p {
+      color: var(--muted);
+    }
+
+    .skill-card h3,
+    .project-card h3,
+    .about-box h3 {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .project-card .project-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .contact {
+      background: #0f172a;
+      color: white;
+      padding: 80px 0;
+    }
+
+    body.dark-mode .contact {
+      background: #020817;
+    }
+
+    .contact-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-box p {
+      margin-bottom: 0;
+      color: #cbd5e1;
+    }
+
+    .contact-box .copy-btn {
+      display: inline-block;
+      margin-top: 12px;
+      width: fit-content;
+      background: white;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .contact-box .copy-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      background: #020817;
+      color: white;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      70% { transform: scale(1.07); opacity: 0.3; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      nav {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .hero-content {
+        gap: 20px;
+      }
+
+      .profile-card {
+        width: 240px;
+        height: 240px;
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Gadisa Daro</div>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </div>
+
+        <div class="nav-links" id="navMenu">
+          <a href="#about" class="active">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Hello, I'm Gadisa Daro</h1>
+          <p>
+            I am a passionate student and creative developer who enjoys building
+            modern digital experiences, learning new technologies, and solving
+            real-world problems through design and code.
+          </p>
+          <div class="button-group">
+            <a class="btn btn-primary" href="#contact">Contact Me</a>
+            <a class="btn btn-secondary" href="#projects">View Projects</a>
+          </div>
+
+          <div class="quick-stats">
+            <div class="stat-pill">
+              <strong>3+</strong>
+              Years Learning
+            </div>
+            <div class="stat-pill">
+              <strong>5+</strong>
+              Projects Built
+            </div>
+            <div class="stat-pill">
+              <strong>100%</strong>
+              Creative Energy
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="profile-card">GD</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-box">
+            <p>
+              I am a motivated young professional with a strong interest in
+              technology, communication, and creativity. I enjoy creating
+              meaningful digital solutions that help people and businesses grow.
+            </p>
+          </div>
+          <div class="about-box">
+            <p>
+              My goal is to keep learning, improve my skills, and build a career
+              where I can contribute value through problem-solving, teamwork, and
+              innovation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Web Design</h3>
+            <p>Creating clean, responsive, and user-friendly website layouts.</p>
+          </div>
+          <div class="skill-card">
+            <h3>HTML &amp; CSS</h3>
+            <p>Building stylish, structured, and professional front-end pages.</p>
+          </div>
+          <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Adding interactivity and dynamic content to websites.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Problem Solving</h3>
+            <p>Finding practical solutions for real challenges with patience and logic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="card-grid">
+          <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>A personal webpage showcasing my identity, skills, and goals.</p>
+            <a href="#" class="project-link">Explore project</a>
+          </div>
+          <div class="project-card">
+            <h3>Business Landing Page</h3>
+            <p>A modern landing page designed to promote a brand or business.</p>
+            <a href="#" class="project-link">Explore project</a>
+          </div>
+          <div class="project-card">
+            <h3>Creative Blog Page</h3>
+            <p>A simple blog-style interface for sharing ideas and personal updates.</p>
+            <a href="#" class="project-link">Explore project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="contact-box">
+          <p><strong>Name:</strong> Gadisa Daro</p>
+          <p><strong>Email:</strong> gadisadaro@email.com</p>
+          <p><strong>Phone:</strong> +251 9XX XXX XXX</p>
+          <p><strong>Location:</strong> Ethiopia</p>
+          <button class="copy-btn" type="button">Copy Email</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Gadisa Daro. All rights reserved.
+  </footer>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.querySelector('.theme-toggle');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('main section');
+    const copyButton = document.querySelector('.copy-btn');
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      themeToggle.textContent = body.classList.contains('dark-mode') ? '🌙' : '☀️';
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('open');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+
+        if (window.innerWidth <= 700) {
+          document.getElementById('navMenu').classList.remove('open');
+        }
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const activeLink = link.getAttribute('href');
+            link.classList.toggle('active', activeLink === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.55 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    copyButton.addEventListener('click', async () => {
+      const email = 'gadisadaro@email.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyButton.textContent = 'Copied!';
+        setTimeout(() => {
+          copyButton.textContent = 'Copy Email';
+        }, 1200);
+      } catch (err) {
+        copyButton.textContent = 'Copy not available';
+      }
+    });
+  </script>
+</body></html>

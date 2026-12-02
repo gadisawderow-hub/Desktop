@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #07111f;
+    --surface: #101f33;
+    --blue: #38bdf8;
+    --white: #f1f5f9;
+    --muted: #a7b4c8;
+    --border: rgba(148, 163, 184, 0.18);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+span {
+    color: var(--blue);
+}
+
+.section {
+    padding: 100px 9%;
+    scroll-margin-top: 75px;
+}
+
+/* NAVIGATION BAR */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 9%;
+    background: rgba(7, 17, 31, 0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar a {
+    color: var(--muted);
+    transition: color 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HOME SECTION */
+.hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background:
+        radial-gradient(ellipse at 80% 30%, #12385a 0%, transparent 48%),
+        var(--background);
+}
+
+.welcome,
+.section-label {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    color: #cbd5e1;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--blue);
+    border-radius: 7px;
+    background: var(--blue);
+    color: #07111f;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
+}
+
+.btn-outline {
+    color: var(--blue);
+    background: transparent;
+}
+
+.social-text {
+    color: var(--muted);
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+/* PROFILE CARD */
+.hero-card {
+    padding: 42px 25px;
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #142941, #0b1728);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.profile-circle {
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    border: 4px solid var(--blue);
+    background: #0c304c;
+    color: var(--blue);
+    font-size: 76px;
+    font-weight: bold;
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.18);
+}
+
+.card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+.hero-card h3 {
+    font-size: 25px;
+    margin: 10px 0 2px;
+}
+
+.hero-card > p:not(.card-label) {
+    color: var(--muted);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+/* SECTION HEADINGS */
+.section-title {
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.section-intro {
+    color: var(--muted);
+    margin-bottom: 38px;
+}
+
+.about,
+.projects,
+.contact {
+    background: #0a1627;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.about-box,
+.fact,
+.skill-card,
+.project-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.about-box {
+    padding: 28px;
+}
+
+.about-box h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.about-box p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.about-box p:last-child {
+    margin-bottom: 0;
+}
+
+.facts {
+    display: grid;
+    gap: 15px;
+}
+
+.fact {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    padding: 19px;
+}
+
+.fact > span {
+    font-size: 28px;
+}
+
+.fact h3 {
+    font-size: 16px;
+}
+
+.fact p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SKILLS */
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 27px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.skill-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 17px;
+    border-radius: 10px;
+    background: #15334c;
+    color: var(--blue);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.skill-card h3,
+.project-card h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.skill-card p,
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.skill-track {
+    height: 6px;
+    margin: 19px 0 9px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #26364b;
+}
+
+.skill-track div {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--blue);
+}
+
+.skill-card small {
+    color: var(--blue);
+}
+
+.note {
+    display: block;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PROJECTS */
+.project-card {
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.project-number {
+    color: var(--blue);
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.tags span {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #1a344b;
+    font-size: 12px;
+}
+
+.project-link {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* CONTACT FORM */
+.contact-form {
+    max-width: 650px;
+    display: grid;
+    gap: 10px;
+}
+
+.contact-form label {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #304258;
+    border-radius: 7px;
+    outline: none;
+    background: #101f33;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--blue);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    justify-self: start;
+    margin-top: 15px;
+}
+
+.form-status {
+    color: var(--blue);
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: #050c16;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE AND TABLET */
+@media (max-width: 850px) {
+    .section {
+        padding: 75px 6%;
+    }
+
+    .header {
+        padding: 16px 6%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-card {
+        max-width: 430px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 6% 20px;
+        background: #0a1627;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navbar.open {
+        display: flex;
+    }
+
+    .navbar a {
+        padding: 12px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadisa | Software Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">Gadisa<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section" id="home">
+            <div class="hero-content">
+                <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+                <h1>Hello, I'm <span>Gadisa</span></h1>
+
+                <h2>Aspiring Software Engineer</h2>
+
+                <p class="hero-description">
+                    I am a second-year Software Engineering student
+                    at Haramaya University. I am learning to build
+                    useful websites, solve problems, and turn ideas
+                    into reality through technology.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">Explore My Projects</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+
+                <div class="social-text">
+                    Learning every day. Building a better future.
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="profile-circle">G</div>
+                <p class="card-label">FUTURE SOFTWARE ENGINEER</p>
+                <h3>Think. Code. Create.</h3>
+                <p>One step at a time.</p>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Currently learning and building
+                </div>
+            </div>
+        </section>
+
+        <section class="section about" id="about">
+            <p class="section-label">GET TO KNOW ME</p>
+            <h2 class="section-title">About <span>Me</span></h2>
+
+            <div class="about-content">
+                <div class="about-box">
+                    <h3>My Journey</h3>
+                    <p>
+                        My name is Gadisa, and I am studying Software
+                        Engineering at Haramaya University in Ethiopia.
+                        I am working to improve my programming skills,
+                        English communication, and problem-solving ability.
+                    </p>
+                    <p>
+                        My goal is to become a skilled software engineer
+                        who builds meaningful projects and uses technology
+                        to solve real-world problems.
+                    </p>
+                </div>
+
+                <div class="facts">
+                    <div class="fact">
+                        <span>🎓</span>
+                        <div>
+                            <h3>Education</h3>
+                            <p>Haramaya University</p>
+                        </div>
+                    </div>
+                    <div class="fact">
+                        <span>💻</span>
+                        <div>
+                            <h3>Department</h3>
+                            <p>Software Engineering</p>
+                        </div>
+                    </div>
+                    <div class="fact">
+                        <span>🚀</span>
+                        <div>
+                            <h3>My Goal</h3>
+                            <p>Build useful technology</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section skills" id="skills">
+            <p class="section-label">WHAT I AM LEARNING</p>
+            <h2 class="section-title">My <span>Skills</span></h2>
+            <p class="section-intro">
+                I am developing these skills through learning and practice.
+            </p>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <div class="skill-icon html-icon">5</div>
+                    <h3>HTML</h3>
+                    <p>Building the structure of web pages.</p>
+                    <div class="skill-track"><div style="width: 65%"></div></div>
+                    <small>Learning</small>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon css-icon">#</div>
+                    <h3>CSS</h3>
+                    <p>Designing beautiful and responsive websites.</p>
+                    <div class="skill-track"><div style="width: 45%"></div></div>
+                    <small>Learning</small>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon js-icon">JS</div>
+                    <h3>JavaScript</h3>
+                    <p>Making websites interactive.</p>
+                    <div class="skill-track"><div style="width: 25%"></div></div>
+                    <small>Learning</small>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon cpp-icon">C++</div>
+                    <h3>C++</h3>
+                    <p>Practicing programming logic and problem-solving.</p>
+                    <div class="skill-track"><div style="width: 40%"></div></div>
+                    <small>Learning</small>
+                </article>
+            </div>
+            <p class="note">Skill bars are illustrative, not formal assessments.</p>
+        </section>
+
+        <section class="section projects" id="projects">
+            <p class="section-label">WHAT I AM CREATING</p>
+            <h2 class="section-title">My <span>Projects</span></h2>
+            <p class="section-intro">
+                Here are some projects I am practicing and developing.
+            </p>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-number">01</div>
+                    <h3>Personal Portfolio</h3>
+                    <p>
+                        This website introduces me, my learning journey,
+                        skills, and future projects.
+                    </p>
+                    <div class="tags">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    </div>
+                    <a href="#home" class="project-link">You're viewing it ↗</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-number">02</div>
+                    <h3>My Gallery</h3>
+                    <p>
+                        A gallery website for displaying pictures
+                        in an organized and attractive layout.
+                    </p>
+                    <div class="tags">
+                        <span>HTML</span><span>CSS</span>
+                    </div>
+                    <a href="#contact" class="project-link">Project details ↗</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-number">03</div>
+                    <h3>Future Project</h3>
+                    <p>
+                        I will add more advanced projects as my coding
+                        skills and problem-solving ability improve.
+                    </p>
+                    <div class="tags">
+                        <span>Practice</span><span>Growth</span>
+                    </div>
+                    <a href="#contact" class="project-link">Stay connected ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <p class="section-label">LET'S CONNECT</p>
+            <h2 class="section-title">Contact <span>Me</span></h2>
+            <p class="section-intro">
+                Have an idea, a project, or an opportunity? Send me a message.
+            </p>
+
+            <form id="contactForm" class="contact-form">
+                <label for="name">Your name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="email">Your email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="message">Your message</label>
+                <textarea id="message" rows="5"
+                    placeholder="Write your message here..." required></textarea>
+
+                <button type="submit" class="btn">Prepare Email Message</button>
+                <p id="formStatus" class="form-status" aria-live="polite"></p>
+                <p class="note">
+                    This form opens your email app; it does not send messages
+                    directly from this website.
+                </p>
+            </form>
+        </section>
+    </main>
+    <script>
+        
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.getElementById("navbar");
+
+// Open and close the mobile navigation
+menuToggle.addEventListener("click", function () {
+    const isOpen = navbar.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+// Close the menu after clicking a navigation link
+const navLinks = document.querySelectorAll(".navbar a");
+
+navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+        navbar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+// Highlight the section currently being viewed
+const sections = document.querySelectorAll("main section");
+
+window.addEventListener("scroll", function () {
+    let currentSection = "home";
+
+    sections.forEach(function (section) {
+        if (window.scrollY >= section.offsetTop - 150) {
+            currentSection = section.id;
+        }
+    });
+
+    navLinks.forEach(function (link) {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + currentSection
+        );
+    });
+});
+
+// Display the current year in the footer
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Prepare an email using the visitor's information
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        formStatus.textContent = "Please complete all fields.";
+        return;
+    }
+
+    const subject = encodeURIComponent(
+        "Portfolio message from " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    formStatus.textContent =
+        "Opening your email application...";
+
+    window.location.href =
+        "mailto:?subject=" + subject + "&body=" + body;
+});
+
+    </script>
+
+    <footer class="footer">
+        <a href="#home" class="logo">Gadisa<span>.</span></a>
+        <p>Built with HTML, CSS, and JavaScript.</p>
+        <p>© <span id="year"></span> Gadisa. Keep learning. Keep building.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+label{
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    padding: 8px;
+    color:bisque
+    frameborder 1px solid #ccc;
+
+}
+li {
+    
+    background-color: #f0f0f0;
+    color: #333;
+    margin-bottom: 5px;
+    padding: 5px;
+}
+        select {
+              display: block;
+               margin-bottom: 10px;
+               color:red;
+               background-color: rgb(255,255,255);
+
+
+        }
+        label.select.your.age {
+            color:red;
+            frameborder 1px solid #ccc;
+        }
+

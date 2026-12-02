@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/SBS/Desktop/my%20first%20website.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Schedule</title>
+    <style>
+      :root {
+        --bg-1: #0f172a;
+        --bg-2: #111827;
+        --bg-3: #312e81;
+        --primary: #8b5cf6;
+        --primary-2: #3b82f6;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --danger: #fca5a5;
+        --success: #34d399;
+        --shadow: 0 25px 60px rgba(15, 23, 42, 0.45);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+        color: var(--text);
+      }
+
+      .hidden { display: none !important; }
+
+      .password-page, .schedule-page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .password-box, .schedule-box {
+        width: min(92vw, 760px);
+        background: rgba(15, 23, 42, 0.82);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        padding: 30px 24px;
+      }
+
+      .schedule-box {
+        width: min(96vw, 1280px);
+        padding: 30px 24px 26px;
+      }
+
+      .password-box h1, .schedule-box h1 {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: clamp(1.9rem, 2vw, 2.6rem);
+      }
+
+      .school-tag {
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #bfdbfe;
+        margin-bottom: 10px;
+      }
+
+      .password-wrap {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .personal-note {
+        text-align: center;
+        color: #d1fae5;
+        background: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(134, 239, 172, 0.25);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin: 12px auto 18px;
+        max-width: 620px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(15, 23, 42, 0.7);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: rgba(96, 165, 250, 0.9);
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+      }
+
+      .submit-btn {
+        width: 100%;
+        margin-top: 18px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: white;
+        padding: 15px 18px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .submit-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+
+      .message {
+        min-height: 24px;
+        margin-top: 14px;
+        text-align: center;
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .schedule-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(160px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+        overflow-x: auto;
+      }
+
+      .day {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.86));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 18px;
+        padding: 18px 14px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .day h3 {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: 1.06rem;
+        color: #f8fafc;
+      }
+
+      .subject {
+        display: block;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.18));
+        border: 1px solid rgba(147, 197, 253, 0.2);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        color: white;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .study-tip {
+        margin-top: 22px;
+        padding: 18px 16px;
+        border-radius: 14px;
+        background: rgba(52, 211, 153, 0.12);
+        color: #d1fae5;
+        border: 1px solid rgba(134, 239, 172, 0.2);
+        line-height: 1.7;
+        font-weight: 600;
+      }
+
+      @media (max-width: 760px) {
+        .schedule-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="password-page" id="passwordPage">
+      <div class="password-box">
+        <h1>Study Schedule</h1>
+        <div class="school-tag">Haramaya University</div>
+        <div class="subtitle">Second Year Software Engineering Student</div>
+        <div class="personal-note">I am the person who wants to sleep only five hours after today.</div>
+        <div class="password-wrap">
+          <label for="passwordInput">Enter password</label>
+          <input id="passwordInput" type="password" placeholder="Type your password">
+          <button class="submit-btn" id="enterBtn" type="button">Open Schedule</button>
+          <div class="message" id="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-page hidden" id="schedulePage">
+      <div class="schedule-box">
+        <h1>Weekly Study Plan</h1>
+        <div class="school-tag">Haramaya University</div>
+        <div class="subtitle">Software Engineering Student</div>
+        <div class="personal-note">I am the person who wants to sleep only five hours after today.</div>
+
+        <div class="schedule-grid">
+          <div class="day">
+            <h3>Monday</h3>
+            <span class="subject">Computer Programming</span>
+            <span class="subject">Practice coding</span>
+            <span class="subject">Review notes</span>
+          </div>
+
+          <div class="day">
+            <h3>Tuesday</h3>
+            <span class="subject">Maths</span>
+            <span class="subject">Problem solving</span>
+            <span class="subject">Fundamental of Software Engineering</span>
+          </div>
+
+          <div class="day">
+            <h3>Wednesday</h3>
+            <span class="subject">Database System</span>
+            <span class="subject">SQL practice</span>
+            <span class="subject">Read chapter summary</span>
+          </div>
+
+          <div class="day">
+            <h3>Thursday</h3>
+            <span class="subject">Computer Organization and Architecture</span>
+            <span class="subject">Study hardware basics</span>
+            <span class="subject">Summary revision</span>
+          </div>
+
+          <div class="day">
+            <h3>Friday</h3>
+            <span class="subject">Computer Programming</span>
+            <span class="subject">Coding exercise</span>
+            <span class="subject">Project review</span>
+          </div>
+
+          <div class="day">
+            <h3>Saturday</h3>
+            <span class="subject">Maths</span>
+            <span class="subject">Database System</span>
+            <span class="subject">Practice and revision</span>
+          </div>
+
+          <div class="day">
+            <h3>Sunday</h3>
+            <span class="subject">Inclusive Learning</span>
+            <span class="subject">Global trend review</span>
+            <span class="subject">Weekly recap</span>
+          </div>
+        </div>
+
+        <div class="study-tip">
+          Study tip: Spend 40 minutes on the main subject, then 15 minutes reviewing and writing notes. Use Sunday for reflection, global trends, and preparing for the new week.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const password = '3477@sa';
+      const passwordPage = document.getElementById('passwordPage');
+      const schedulePage = document.getElementById('schedulePage');
+      const passwordInput = document.getElementById('passwordInput');
+      const message = document.getElementById('message');
+      const enterBtn = document.getElementById('enterBtn');
+
+      enterBtn.addEventListener('click', () => {
+        const value = passwordInput.value.trim();
+        if (value === password) {
+          passwordPage.classList.add('hidden');
+          schedulePage.classList.remove('hidden');
+          message.textContent = '';
+        } else {
+          message.textContent = 'Incorrect password. Please try again.';
+        }
+      });
+
+      passwordInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          enterBtn.click();
+        }
+      });
+    </script>
+  
+
+</body></html>

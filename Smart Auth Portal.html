@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/SBS/Desktop/my%20first%20website.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Auth Portal</title>
+    <style>
+      :root {
+        --bg-1: #0b1020;
+        --bg-2: #111827;
+        --bg-3: #1d4ed8;
+        --panel: rgba(15, 23, 42, 0.8);
+        --panel-alt: rgba(17, 24, 39, 0.9);
+        --panel-soft: rgba(148, 163, 184, 0.08);
+        --card: #ffffff;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --primary: #8b5cf6;
+        --primary-2: #3b82f6;
+        --success: #22c55e;
+        --warning: #fbbf24;
+        --danger: #ef4444;
+        --shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .auth-layout {
+        width: min(1100px, 100%);
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .brand-panel {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(59, 130, 246, 0.9));
+        padding: 52px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+
+      .brand-panel h1 {
+        margin: 0 0 14px;
+        font-size: clamp(2.2rem, 4vw, 4rem);
+        line-height: 1.1;
+      }
+
+      .brand-panel p {
+        margin: 0;
+        max-width: 36ch;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.7;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .feature {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .feature strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+      }
+
+      .feature span {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.92rem;
+      }
+
+      .form-panel {
+        padding: 28px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .auth-box {
+        width: min(100%, 420px);
+      }
+
+      .tabs {
+        display: flex;
+        background: rgba(148, 163, 184, 0.08);
+        border-radius: 14px;
+        padding: 6px;
+        gap: 6px;
+        margin-bottom: 22px;
+      }
+
+      .tab {
+        flex: 1;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 700;
+        padding: 12px 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab.active {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: white;
+      }
+
+      .form {
+        display: none;
+      }
+
+      .form.active {
+        display: block;
+      }
+
+      h2 {
+        margin: 0 0 18px;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      input {
+        width: 100%;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(15, 23, 42, 0.55);
+        color: white;
+        border-radius: 12px;
+        padding: 13px 42px 13px 14px;
+        font-size: 1rem;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+      }
+
+      .password-toggle {
+        position: absolute;
+        top: 42px;
+        right: 12px;
+        background: transparent;
+        color: #bfdbfe;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .remember-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 6px 0 18px;
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+
+      .remember-row label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
+
+      .remember-row input {
+        width: auto;
+        padding: 0;
+      }
+
+      .forgot-link {
+        color: #93c5fd;
+      }
+
+      .submit-btn {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #22c55e, #06b6d4);
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .message {
+        min-height: 24px;
+        margin-top: 16px;
+        font-size: 0.92rem;
+        text-align: center;
+      }
+
+      .message.success {
+        color: #86efac;
+      }
+
+      .message.error {
+        color: #fca5a5;
+      }
+
+      .dashboard-page {
+        display: none;
+        min-height: 100vh;
+        padding: 26px 18px;
+      }
+
+      .dashboard-page.show {
+        display: block;
+      }
+
+      .dashboard-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .dashboard-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+
+      .dashboard-brand {
+        font-size: 1.4rem;
+        font-weight: 800;
+      }
+
+      .logout-btn {
+        border: none;
+        background: linear-gradient(135deg, #ef4444, #f97316);
+        color: white;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .dashboard-body {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: 720px;
+      }
+
+      .sidebar {
+        background: rgba(15, 23, 42, 0.7);
+        border-right: 1px solid rgba(148, 163, 184, 0.15);
+        padding: 22px 16px;
+      }
+
+      .user-pill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 20px;
+      }
+
+      .avatar-mini {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        font-weight: 800;
+      }
+
+      .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .nav-item.active,
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: white;
+      }
+
+      .content {
+        padding: 28px;
+      }
+
+      .welcome-card {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 22px;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 20px;
+        padding: 22px;
+      }
+
+      .panel h3 {
+        margin: 0 0 16px;
+      }
+
+      .welcome-card h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+      }
+
+      .welcome-card p {
+        color: var(--muted);
+        line-height: 1.7;
+        margin: 0;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        padding: 12px 0;
+      }
+
+      .row:last-child {
+        border-bottom: none;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+
+      .stat-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 18px;
+        text-align: center;
+      }
+
+      .stat-box strong {
+        display: block;
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+      }
+
+      .activity-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .activity-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        color: var(--muted);
+      }
+
+      .activity-list li:last-child {
+        border-bottom: none;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.72);
+        display: none;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .modal.show {
+        display: grid;
+      }
+
+      .modal-card {
+        width: min(420px, 100%);
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .modal-card h3 {
+        margin-top: 0;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-secondary {
+        background: rgba(148, 163, 184, 0.12);
+        color: white;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: white;
+      }
+
+      @media (max-width: 900px) {
+        .auth-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard-body {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          border-right: none;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .welcome-card {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="auth-page" id="authPage">
+      <div class="auth-layout">
+        <div class="brand-panel">
+          <div class="brand-logo">S</div>
+          <h1>Smart Access</h1>
+          <p>
+            A secure and modern login experience built for sharing with friends. Each person signs up with
+            their own real email and password, then logs in with those exact details.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <strong>24/7</strong>
+              <span>Always available access</span>
+            </div>
+            <div class="feature">
+              <strong>Fast</strong>
+              <span>Quick login and dashboard</span>
+            </div>
+            <div class="feature">
+              <strong>Secure</strong>
+              <span>Protected user session</span>
+            </div>
+            <div class="feature">
+              <strong>Simple</strong>
+              <span>Easy to customize</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <div class="auth-box">
+            <div class="tabs">
+              <button class="tab" type="button" data-form="login">Login</button>
+              <button class="tab active" type="button" data-form="signup">Sign Up</button>
+            </div>
+
+            <form class="form" id="loginForm">
+              <h2>Welcome back</h2>
+
+              <div class="input-group">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="Enter your email" required="">
+              </div>
+
+              <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="text" placeholder="Enter your password" required="">
+                <button class="password-toggle" type="button" data-target="loginPassword">Hide</button>
+              </div>
+
+              <div class="remember-row">
+                <label><input type="checkbox"> Remember me</label>
+                <a class="forgot-link" href="file:///C:/Users/SBS/Desktop/my%20first%20website.html#" id="forgotPasswordLink">Forgot password?</a>
+              </div>
+
+              <button class="submit-btn" type="submit">Login</button>
+              <div class="message error" id="loginMessage">Invalid email or password.</div>
+            </form>
+
+            <form class="form active" id="signupForm">
+              <h2>Create account</h2>
+
+              <div class="input-group">
+                <label for="signupName">Full name</label>
+                <input id="signupName" type="text" placeholder="Your full name" required="">
+              </div>
+
+              <div class="input-group">
+                <label for="signupEmail">Email</label>
+                <input id="signupEmail" type="email" placeholder="Enter your email" required="">
+              </div>
+
+              <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" placeholder="Create a password" required="">
+                <button class="password-toggle" type="button" data-target="signupPassword">Show</button>
+              </div>
+
+              <div class="input-group">
+                <label for="signupConfirmPassword">Confirm password</label>
+                <input id="signupConfirmPassword" type="password" placeholder="Repeat your password" required="">
+                <button class="password-toggle" type="button" data-target="signupConfirmPassword">Show</button>
+              </div>
+
+              <button class="submit-btn" type="submit">Create Account</button>
+              <div class="message" id="signupMessage"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="dashboard-page" id="dashboardPage">
+      <div class="dashboard-shell">
+        <div class="dashboard-header">
+          <div class="dashboard-brand">My Dashboard</div>
+          <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+
+        <div class="dashboard-body">
+          <aside class="sidebar">
+            <div class="user-pill">
+              <div class="avatar-mini" id="avatarMini">U</div>
+              <div>
+                <div id="sidebarName">User</div>
+                <small style="color: var(--muted);">Online</small>
+              </div>
+            </div>
+
+            <ul class="nav-list">
+              <li class="nav-item active">Overview</li>
+              <li class="nav-item">Profile</li>
+              <li class="nav-item">Settings</li>
+              <li class="nav-item">Messages</li>
+            </ul>
+          </aside>
+
+          <section class="content">
+            <div class="welcome-card">
+              <div class="panel">
+                <h1 id="welcomeTitle">Welcome!</h1>
+                <p>
+                  Your account is active and ready. Use the dashboard to review your information,
+                  track activity, and continue working with ease.
+                </p>
+              </div>
+
+              <div class="panel">
+                <h3>Account Info</h3>
+                <div class="row"><span>Name</span><strong id="profileName">-</strong></div>
+                <div class="row"><span>Email</span><strong id="userEmail">-</strong></div>
+                <div class="row"><span>Role</span><strong>Admin</strong></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box"><strong>24</strong><span>Tasks</span></div>
+              <div class="stat-box"><strong>08</strong><span>Projects</span></div>
+              <div class="stat-box"><strong>96%</strong><span>Progress</span></div>
+              <div class="stat-box"><strong>03</strong><span>Alerts</span></div>
+            </div>
+
+            <div class="panel" style="margin-top: 24px;">
+              <h3>Recent Activity</h3>
+              <ul class="activity-list">
+                <li>Signed in successfully from your browser.</li>
+                <li>Updated profile information.</li>
+                <li>Completed project check-in.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="forgotModal" aria-modal="true" role="dialog">
+      <div class="modal-card">
+        <h3>Reset Password</h3>
+        <p style="color: var(--muted); margin: 0 0 18px;">Enter your email and we will send a reset link.</p>
+
+        <div class="input-group">
+          <label for="resetEmail">Email</label>
+          <input id="resetEmail" type="email" placeholder="Enter your email">
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" id="closeModalBtn">Cancel</button>
+          <button class="btn btn-primary" type="button" id="sendResetBtn">Send reset</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab');
+      const forms = document.querySelectorAll('.form');
+      const authPage = document.getElementById('authPage');
+      const dashboardPage = document.getElementById('dashboardPage');
+      const forgotModal = document.getElementById('forgotModal');
+      const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const sendResetBtn = document.getElementById('sendResetBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const formName = tab.dataset.form;
+          tabs.forEach((item) => item.classList.toggle('active', item === tab));
+          forms.forEach((form) => form.classList.toggle('active', form.id === formName + 'Form'));
+        });
+      });
+
+      document.querySelectorAll('.password-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.dataset.target;
+          const input = document.getElementById(targetId);
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          button.textContent = isPassword ? 'Hide' : 'Show';
+        });
+      });
+
+      forgotPasswordLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        forgotModal.classList.add('show');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        forgotModal.classList.remove('show');
+      });
+
+      sendResetBtn.addEventListener('click', () => {
+        const email = document.getElementById('resetEmail').value.trim();
+        if (!email) {
+          alert('Please enter your email address.');
+          return;
+        }
+        alert('Password reset link sent to ' + email);
+        forgotModal.classList.remove('show');
+        document.getElementById('resetEmail').value = '';
+      });
+
+      const USERS_KEY = 'smartAuthUsers';
+      const CURRENT_USER_KEY = 'smartAuthCurrentUser';
+      const DEFAULT_USERS = [
+        { name: 'Gadisa Daro', email: 'gadisa@example.com', password: 'gadisa123' },
+        { name: 'Friend One', email: 'friend@example.com', password: 'friend123' }
+      ];
+
+      const normalizeEmail = (value) => value.trim().toLowerCase();
+
+      const loadUsers = () => {
+        const saved = JSON.parse(localStorage.getItem(USERS_KEY));
+        if (!saved || saved.length === 0) {
+          localStorage.setItem(USERS_KEY, JSON.stringify(DEFAULT_USERS));
+          return [...DEFAULT_USERS];
+        }
+        return saved;
+      };
+
+      const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+      const showDashboard = (user) => {
+        authPage.classList.add('hidden');
+        dashboardPage.classList.add('show');
+
+        const initials = user.name
+          .split(' ')
+          .map((part) => part[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase();
+
+        document.getElementById('avatarMini').textContent = initials;
+        document.getElementById('sidebarName').textContent = user.name;
+        document.getElementById('profileName').textContent = user.name;
+        document.getElementById('userEmail').textContent = user.email;
+        document.getElementById('welcomeTitle').textContent = 'Welcome, ' + user.name + '!';
+      };
+
+      const showAuthPage = () => {
+        dashboardPage.classList.remove('show');
+        authPage.classList.remove('hidden');
+      };
+
+      const storedUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+      if (storedUser) showDashboard(storedUser);
+
+      document.getElementById('signupForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById('signupName').value.trim();
+        const email = normalizeEmail(document.getElementById('signupEmail').value);
+        const password = document.getElementById('signupPassword').value.trim();
+        const confirmPassword = document.getElementById('signupConfirmPassword').value.trim();
+        const signupMessage = document.getElementById('signupMessage');
+
+        if (!name || !email || !password || !confirmPassword) {
+          signupMessage.textContent = 'Please fill in all fields.';
+          signupMessage.className = 'message error';
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          signupMessage.textContent = 'Please enter a valid email address.';
+          signupMessage.className = 'message error';
+          return;
+        }
+
+        if (password.length < 6) {
+          signupMessage.textContent = 'Password must be at least 6 characters.';
+          signupMessage.className = 'message error';
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          signupMessage.textContent = 'Passwords do not match.';
+          signupMessage.className = 'message error';
+          return;
+        }
+
+        const users = loadUsers();
+        const exists = users.some((user) => normalizeEmail(user.email) === email);
+
+        if (exists) {
+          signupMessage.textContent = 'This email is already registered.';
+          signupMessage.className = 'message error';
+          return;
+        }
+
+        const newUser = { name, email, password };
+        users.push(newUser);
+        saveUsers(users);
+
+        signupMessage.textContent = 'Account created successfully. You can sign in with your own email and password.';
+        signupMessage.className = 'message success';
+        document.getElementById('signupForm').reset();
+
+        tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.form === 'login'));
+        forms.forEach((form) => form.classList.toggle('active', form.id === 'loginForm'));
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const email = normalizeEmail(document.getElementById('loginEmail').value);
+        const password = document.getElementById('loginPassword').value.trim();
+        const loginMessage = document.getElementById('loginMessage');
+
+        const users = loadUsers();
+        const matchedUser = users.find(
+          (user) => normalizeEmail(user.email) === email && user.password === password
+        );
+
+        if (!matchedUser) {
+          loginMessage.textContent = 'Invalid email or password.';
+          loginMessage.className = 'message error';
+          return;
+        }
+
+        loginMessage.textContent = 'Login successful!';
+        loginMessage.className = 'message success';
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(matchedUser));
+        showDashboard(matchedUser);
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem(CURRENT_USER_KEY);
+        showAuthPage();
+        document.getElementById('loginForm').reset();
+        document.getElementById('signupForm').reset();
+      });
+    </script>
+  
+
+</body></html>
